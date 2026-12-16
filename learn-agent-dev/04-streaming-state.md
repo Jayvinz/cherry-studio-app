@@ -123,7 +123,7 @@ const snapshot = await getSnapshot()    // 再取快照 → 中间的事件丢�
 
 ## 4.5 三类 delta，三种处理
 
-协议只允许三种增量操作（`AgentMessageDelta`）：
+协议只允许四种增量操作（`AgentMessageDelta`）：
 
 ```ts
 type AgentMessageDelta =

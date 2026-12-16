@@ -247,13 +247,22 @@ type AgentEvent =
 | --- | --- | --- |
 | `auth` / `permission` | "密钥/权限有问题" | 跳设置页 |
 | `region` | "该地区不可用" | 换服务商 |
+| `model_not_found` | "模型不存在或不可用" | 重新选择模型 |
 | `quota` / `rate_limit` | "额度/频率" | 稍后重试，或换 key |
 | `context_length` | "上下文太长" | 触发压缩，或新建会话 |
 | `payload_too_large` | "附件太大" | 换文件 |
-| `network` / `stream_interrupted` | "网络中断" | 可重试 |
+| `network` / `proxy_tls` / `stream_interrupted` | "网络中断" | 可重试 |
 | `content_filter` | "内容被拦截" | 改写 |
+| `timeout` / `provider_unavailable` | "服务超时/不可用" | 稍后重试 |
+| `invalid_input` / `tool_limit` | "参数不合法 / 工具调用超限" | 调整请求或模型 |
 | `tool_failed` / `mcp` | "工具执行失败" | 看工具详情 |
-| `interrupted` | "已中断" | 可重试（注意幂等） |
+| `parse` / `internal` / `unknown` | "解析或内部错误" | 报障，附诊断信息 |
+
+上面是常用项，完整词表共 21 个 `reasonCode`（`AgentFailureSnapshot`）。
+
+还有两个**外层 `code`** 不属于 `reasonCode`：`INTERRUPTED`（用户取消/被中断）和
+`MESSAGE_UNREADABLE`（消息无法读取）。前端的做法是：错误卡片按 `failure.reasonCode` 取标题，
+这两种情况回退到外层 `code`。所以不要把"取消"塞进 `reasonCode` 表里。
 
 > 项目里明确写了：错误的 `message` 字段是**给日志和测试用的英文诊断文本**，UI 上展示的文案
 > 必须由 `code` 翻译得到。这是个很实用的规矩：不要让后端随便拼用户可见的句子。

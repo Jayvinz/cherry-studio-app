@@ -57,7 +57,8 @@ docs/references/       ★ 一手设计文档，本系列的主要引用源
 
 `docs/references/` 值得单独说一句：它不是给人看的营销文档，而是**实现契约**。里面有
 `agent/agent-protocol.md`、`agent/agent-runtime.md`、`chat/streaming-and-rendering.md`
-这类"写代码前先写规则"的产物，长度都在千行量级。
+这类"写代码前先写规则"的产物，长的有一千多行（`agent-protocol.md` 1043 行、
+`agent-tools-and-resources.md` 1114 行），短的也有几百行。
 
 ---
 
@@ -114,7 +115,7 @@ backend/ai/agent/host  ──►  backend/ai/agent/runtime（Runtime 契约）
 
 ### 入口一：`MobileAgentHost`（121 行，很好读）
 
-`src/backend/ai/agent/host/MobileAgentHost.ts` 是一个**门面**：它把 40 多个协议方法全部转给
+`src/backend/ai/agent/host/MobileAgentHost.ts` 是一个**门面**：它把 `AgentProtocol` 的 28 个方法全部转给
 `DurableAgentHost`，自己只负责生命周期。
 
 ```ts
@@ -134,7 +135,7 @@ constructor(
 
 ### 入口二：`AgentProtocol`（契约）
 
-在 `docs/references/agent/agent-protocol.md` 里，40 多个方法被分成几组：
+在 `docs/references/agent/agent-protocol.md` 里，28 个方法被分成几组：
 
 - 读：`getSessionStatus` / `subscribeSessionStatus` / `observeSession`
 - 写：`startSession` / `submitMessage` / `retryMessage` / `editUserMessage` / `deleteTurn`
@@ -179,7 +180,7 @@ pnpm android          # = PROFILE=development expo run:android
 
 ```bash
 pnpm typecheck                 # 全仓类型检查
-pnpm check:changed             # 只检查改动范围（lint + typecheck）
+pnpm check:changed             # 按改动范围跑检查（lint / format / typecheck 等，不含测试）
 pnpm test:app -- <某个测试文件>
 ```
 

@@ -32,7 +32,7 @@ Skipping is not consent: continue only without that decision or explain the bloc
 
 ## 7.2 设计清单
 
-一个生产级工具要回答下面 12 个问题。建议直接做成模板。
+一个生产级工具要回答下面 7 组问题。建议直接做成模板。
 
 ### 命名
 
@@ -281,7 +281,7 @@ approvalInput: (input) => ({ title: input.expected_title, id: input.note_id })
    （提示：约束应该由谁承担？）
 3. 设计 `send_message_to_contact`（发消息给联系人）。写出 schema、策略、审批展示、
    三种失败场景的返回。
-4. 找一个你 App 里现有的"写操作"接口，按 7.2 的 12 个问题过一遍，列出缺哪几项。
+4. 找一个你 App 里现有的"写操作"接口，按 7.2 的 7 组问题过一遍，列出缺哪几项。
 
 ---
 

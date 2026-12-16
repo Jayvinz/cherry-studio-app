@@ -209,7 +209,7 @@ type JsonValue = null | boolean | number | string | JsonValue[] | { [k: string]:
 
 1. 打开 `src/backend/ai/agent/runtime/types.ts`，数一数 `RuntimeTool` 有多少个字段，
    然后猜每一个字段是为了解决上面五个问题里的哪一个。猜完再看第 05 章对答案。
-2. 在 `docs/references/agent/agent-protocol.md` 里找到 `Invariants` 小节（14 条），
+2. 在 `docs/references/agent/agent-protocol.md` 里找到 `Invariants` 小节（8 条），
    挑三条你觉得"不写会出 bug"的，用一句话说明为什么。
 3. 想一下你手上如果要做同类产品，哪一层最容易偷懒？大概率是"错误分类"和"恢复"。
 

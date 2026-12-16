@@ -133,7 +133,7 @@ Skill 指令不是一次性全塞进上下文。流程是：
 | 随机化模型检查 | 生成随机事件序列，断言不变式恒成立 | `AgentSessionChatClient.invariants.test.ts` |
 | 穷举状态空间 | 枚举所有输入组合，断言策略恒定 | `agentToolApproval.invariants.test.ts` |
 
-### 六条流式不变量（节选）
+### 四条流式不变量（节选）
 
 | ID | 要求 | 禁止的状态 |
 | --- | --- | --- |
